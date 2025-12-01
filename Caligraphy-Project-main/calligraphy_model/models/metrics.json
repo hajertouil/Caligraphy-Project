@@ -1,0 +1,17 @@
+{
+  "test_accuracy": 0.9683794379234314,
+  "test_top3_accuracy": 0.9960474371910095,
+  "model_params": 7703113,
+  "img_size": 512,
+  "styles": [
+    "diwani",
+    "kufi",
+    "maghribi",
+    "mohakek",
+    "naskh",
+    "parsi",
+    "rekaa",
+    "squar-kufic",
+    "thuluth"
+  ]
+}
