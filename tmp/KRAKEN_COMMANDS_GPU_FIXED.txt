@@ -1,0 +1,54 @@
+# ✅ COMMANDES KRAKEN CORRECTES - AVEC GPU
+
+## VERSION 1 : SANS PREPROCESSING
+## ================================
+
+# VERSION 1 : SANS PREPROCESSING
+print('🚀 ENTRAÎNEMENT - SANS PREPROCESSING')
+print('='*70)
+
+!ketos train \
+  -o {OUTPUT_PATH}/kraken_base.mlmodel \
+  --device cuda \
+  --augment \
+  --epochs 50 \
+  --lag 10 \
+  --min-epochs 10 \
+  --quit early \
+  --optimizer Adam \
+  --lrate 0.0003 \
+  -t {train_base} \
+  -e {val_base} \
+  2>&1 | tee {OUTPUT_PATH}/train_base.log
+
+print('\n✅ Entraînement base terminé')
+
+
+## VERSION 2 : AVEC PREPROCESSING
+## ================================
+
+# VERSION 2 : AVEC PREPROCESSING
+print('🚀 ENTRAÎNEMENT - AVEC PREPROCESSING')
+print('='*70)
+
+!ketos train \
+  -o {OUTPUT_PATH}/kraken_prep.mlmodel \
+  --device cuda \
+  --augment \
+  --epochs 50 \
+  --lag 10 \
+  --min-epochs 10 \
+  --quit early \
+  --optimizer Adam \
+  --lrate 0.0003 \
+  -t {train_prep} \
+  -e {val_prep} \
+  2>&1 | tee {OUTPUT_PATH}/train_prep.log
+
+print('\n✅ Entraînement preprocessing terminé')
+
+
+## ⚡ POINT IMPORTANT
+## =================
+## LA LIGNE --device cuda EST CRUCIALE !
+## Sans elle, Kraken utilise le CPU (10-20x plus lent, accuracy = 0)
